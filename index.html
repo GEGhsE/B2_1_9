@@ -315,7 +315,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 })();
 
 </script>
-<!-- Babel 제거: JSX는 빌드 단계에서 미리 컴파일됨 -->
+<!-- Babel 제거: JSX는 빌드 단계에서 미리 컴파일됨(classic 런타임) -->
 <script>/* canvas-confetti v1.6.0 (MIT, 내장) */
 // canvas-confetti v1.6.0 built on 2022-10-24T21:26:41.619Z
 !(function (window, module) {
@@ -1226,8 +1226,7 @@ function downloadCert(name, learned, stars, helpCount) {
 <body>
 <div id="root"><div id="app"></div></div>
 
-<script>/* 앱 로직 (JSX 사전 컴파일, 내장) */
-import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+<script>/* 앱 로직 (JSX 사전 컴파일, classic 런타임, 내장) */
 const {
   useState,
   useEffect,
@@ -1238,7 +1237,7 @@ const {
 
 /* ───────────── 공용 컴포넌트 ───────────── */
 function HomeIcon() {
-  return /*#__PURE__*/_jsxDEV("svg", {
+  return /*#__PURE__*/React.createElement("svg", {
     width: "22",
     height: "22",
     viewBox: "0 0 24 24",
@@ -1246,27 +1245,25 @@ function HomeIcon() {
     stroke: "currentColor",
     strokeWidth: "2.5",
     strokeLinecap: "round",
-    strokeLinejoin: "round",
-    children: [/*#__PURE__*/_jsxDEV("path", {
-      d: "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("polyline", {
-      points: "9 22 9 12 15 12 15 22"
-    }, void 0, false)]
-  }, void 0, true);
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+  }), /*#__PURE__*/React.createElement("polyline", {
+    points: "9 22 9 12 15 12 15 22"
+  }));
 }
 function ProgressBar({
   current,
   total
 }) {
-  return /*#__PURE__*/_jsxDEV("div", {
-    className: "w-full bg-slate-100 rounded-full h-3 overflow-hidden",
-    children: /*#__PURE__*/_jsxDEV("div", {
-      className: "h-full bg-gradient-to-r from-green-400 to-teal-400 rounded-full transition-all duration-500",
-      style: {
-        width: current / total * 100 + '%'
-      }
-    }, void 0, false)
-  }, void 0, false);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "w-full bg-slate-100 rounded-full h-3 overflow-hidden"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full bg-gradient-to-r from-green-400 to-teal-400 rounded-full transition-all duration-500",
+    style: {
+      width: current / total * 100 + '%'
+    }
+  }));
 }
 function Header({
   label,
@@ -1275,108 +1272,99 @@ function Header({
   progress,
   onHome
 }) {
-  return /*#__PURE__*/_jsxDEV("div", {
-    className: "flex items-center justify-between px-3 sm:px-5 py-2 sm:py-3 shrink-0 border-b border-slate-100 bg-white/60 backdrop-blur-sm",
-    children: [/*#__PURE__*/_jsxDEV("div", {
-      className: "flex items-center gap-2",
-      children: [/*#__PURE__*/_jsxDEV("button", {
-        onClick: onHome,
-        className: "btn flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-2xl border-2 border-slate-100 text-slate-400 shadow-sm",
-        children: /*#__PURE__*/_jsxDEV(HomeIcon, {}, void 0, false)
-      }, void 0, false), /*#__PURE__*/_jsxDEV("span", {
-        className: "txt-md font-bold text-slate-500 bg-white px-3 py-2 rounded-2xl border border-slate-100 shadow-sm word-keep",
-        children: label
-      }, void 0, false)]
-    }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-      className: "flex items-center gap-2",
-      children: [progress && /*#__PURE__*/_jsxDEV("div", {
-        className: "hidden md:block w-32",
-        children: [/*#__PURE__*/_jsxDEV(ProgressBar, {
-          current: progress.current,
-          total: progress.total
-        }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-          className: "text-center text-slate-500 font-bold mt-1 txt-md",
-          children: [progress.current, "/", progress.total]
-        }, void 0, true)]
-      }, void 0, true), /*#__PURE__*/_jsxDEV("button", {
-        onClick: toggleSound,
-        className: "btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 shadow-sm txt-2xl " + (soundOn ? 'bg-green-100 text-green-600 border-green-200' : 'bg-white text-slate-300 border-slate-100'),
-        children: soundOn ? '🔊' : '🔇'
-      }, void 0, false)]
-    }, void 0, true)]
-  }, void 0, true);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between px-3 sm:px-5 py-2 sm:py-3 shrink-0 border-b border-slate-100 bg-white/60 backdrop-blur-sm"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: onHome,
+    className: "btn flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-2xl border-2 border-slate-100 text-slate-400 shadow-sm"
+  }, /*#__PURE__*/React.createElement(HomeIcon, null)), /*#__PURE__*/React.createElement("span", {
+    className: "txt-md font-bold text-slate-500 bg-white px-3 py-2 rounded-2xl border border-slate-100 shadow-sm word-keep"
+  }, label)), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, progress && /*#__PURE__*/React.createElement("div", {
+    className: "hidden md:block w-32"
+  }, /*#__PURE__*/React.createElement(ProgressBar, {
+    current: progress.current,
+    total: progress.total
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "text-center text-slate-500 font-bold mt-1 txt-md"
+  }, progress.current, "/", progress.total)), /*#__PURE__*/React.createElement("button", {
+    onClick: toggleSound,
+    className: "btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 shadow-sm txt-2xl " + (soundOn ? 'bg-green-100 text-green-600 border-green-200' : 'bg-white text-slate-300 border-slate-100')
+  }, soundOn ? '🔊' : '🔇')));
 }
 function Mascot({
   size = 100
 }) {
-  return /*#__PURE__*/_jsxDEV("svg", {
+  return /*#__PURE__*/React.createElement("svg", {
     width: size,
     height: size * 1.3,
     viewBox: "0 0 100 130",
-    fill: "none",
-    children: [/*#__PURE__*/_jsxDEV("rect", {
-      x: "38",
-      y: "10",
-      width: "24",
-      height: "90",
-      rx: "4",
-      fill: "#FBBF24",
-      stroke: "#92400E",
-      strokeWidth: "3"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("rect", {
-      x: "38",
-      y: "10",
-      width: "24",
-      height: "15",
-      rx: "3",
-      fill: "#FDE68A"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("polygon", {
-      points: "38,100 50,125 62,100",
-      fill: "#FCD34D",
-      stroke: "#92400E",
-      strokeWidth: "2"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("polygon", {
-      points: "44,112 50,125 56,112",
-      fill: "#1e293b"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("circle", {
-      cx: "46",
-      cy: "58",
-      r: "3.5",
-      fill: "#1e293b"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("circle", {
-      cx: "54",
-      cy: "58",
-      r: "3.5",
-      fill: "#1e293b"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("circle", {
-      cx: "47",
-      cy: "57",
-      r: "1",
-      fill: "white"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("circle", {
-      cx: "55",
-      cy: "57",
-      r: "1",
-      fill: "white"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("path", {
-      d: "M46 68 Q50 74 54 68",
-      stroke: "#92400E",
-      strokeWidth: "2.5",
-      strokeLinecap: "round"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("path", {
-      d: "M38 40 C20 35 15 65 30 70",
-      stroke: "#86EFAC",
-      strokeWidth: "5",
-      strokeLinecap: "round",
-      fill: "none"
-    }, void 0, false), /*#__PURE__*/_jsxDEV("path", {
-      d: "M62 40 C80 35 85 65 70 70",
-      stroke: "#86EFAC",
-      strokeWidth: "5",
-      strokeLinecap: "round",
-      fill: "none"
-    }, void 0, false)]
-  }, void 0, true);
+    fill: "none"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "38",
+    y: "10",
+    width: "24",
+    height: "90",
+    rx: "4",
+    fill: "#FBBF24",
+    stroke: "#92400E",
+    strokeWidth: "3"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "38",
+    y: "10",
+    width: "24",
+    height: "15",
+    rx: "3",
+    fill: "#FDE68A"
+  }), /*#__PURE__*/React.createElement("polygon", {
+    points: "38,100 50,125 62,100",
+    fill: "#FCD34D",
+    stroke: "#92400E",
+    strokeWidth: "2"
+  }), /*#__PURE__*/React.createElement("polygon", {
+    points: "44,112 50,125 56,112",
+    fill: "#1e293b"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "46",
+    cy: "58",
+    r: "3.5",
+    fill: "#1e293b"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "54",
+    cy: "58",
+    r: "3.5",
+    fill: "#1e293b"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "47",
+    cy: "57",
+    r: "1",
+    fill: "white"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "55",
+    cy: "57",
+    r: "1",
+    fill: "white"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M46 68 Q50 74 54 68",
+    stroke: "#92400E",
+    strokeWidth: "2.5",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M38 40 C20 35 15 65 30 70",
+    stroke: "#86EFAC",
+    strokeWidth: "5",
+    strokeLinecap: "round",
+    fill: "none"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M62 40 C80 35 85 65 70 70",
+    stroke: "#86EFAC",
+    strokeWidth: "5",
+    strokeLinecap: "round",
+    fill: "none"
+  }));
 }
 function RewardSticker({
   show,
@@ -1394,22 +1382,20 @@ function RewardSticker({
   }, [show]);
   if (!show) return null;
   const stickers = type === 'heart' ? ['💖', '💝', '💕', '❤️', '💗'] : type === 'flower' ? ['🌸', '🌺', '🌷', '🌼', '🌻'] : ['⭐', '🌟', '✨', '💫', '⭐'];
-  return /*#__PURE__*/_jsxDEV("div", {
-    className: "reward-sticker",
-    children: /*#__PURE__*/_jsxDEV("div", {
-      className: "flex gap-3",
-      children: stickers.map(function (s, i) {
-        return /*#__PURE__*/_jsxDEV("span", {
-          className: "sticker-burst inline-block",
-          style: {
-            fontSize: 'clamp(3rem,8vmin,5rem)',
-            animationDelay: i * 0.08 + 's'
-          },
-          children: s
-        }, i, false);
-      })
-    }, void 0, false)
-  }, void 0, false);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "reward-sticker"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-3"
+  }, stickers.map(function (s, i) {
+    return /*#__PURE__*/React.createElement("span", {
+      key: i,
+      className: "sticker-burst inline-block",
+      style: {
+        fontSize: 'clamp(3rem,8vmin,5rem)',
+        animationDelay: i * 0.08 + 's'
+      }
+    }, s);
+  })));
 }
 function StarRating({
   value,
@@ -1417,21 +1403,20 @@ function StarRating({
   size
 }) {
   const sz = size === 'large' ? 'clamp(2.5rem,7vmin,4.5rem)' : 'clamp(2rem,5.5vmin,3.5rem)';
-  return /*#__PURE__*/_jsxDEV("div", {
-    className: "flex gap-1 sm:gap-2 justify-center",
-    children: [1, 2, 3, 4, 5].map(function (s) {
-      return /*#__PURE__*/_jsxDEV("button", {
-        onClick: function () {
-          onChange(s);
-        },
-        className: "btn transition-all duration-200 " + (value >= s ? 'scale-110 drop-shadow-lg' : 'opacity-25 grayscale'),
-        style: {
-          fontSize: sz
-        },
-        children: "⭐"
-      }, s, false);
-    })
-  }, void 0, false);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-1 sm:gap-2 justify-center"
+  }, [1, 2, 3, 4, 5].map(function (s) {
+    return /*#__PURE__*/React.createElement("button", {
+      key: s,
+      onClick: function () {
+        onChange(s);
+      },
+      className: "btn transition-all duration-200 " + (value >= s ? 'scale-110 drop-shadow-lg' : 'opacity-25 grayscale'),
+      style: {
+        fontSize: sz
+      }
+    }, "⭐");
+  }));
 }
 
 /* ───────────── 메인 앱 ───────────── */
@@ -2216,303 +2201,245 @@ function App() {
 
   /* 로딩 */
   if (phase === 'loading') {
-    return /*#__PURE__*/_jsxDEV("div", {
-      className: "w-full h-full flex flex-col items-center justify-center gap-4 p-4",
-      children: [/*#__PURE__*/_jsxDEV("div", {
-        className: "w-20 h-20 border-4 border-green-100 border-t-green-500 rounded-full animate-spin"
-      }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-        className: "txt-xl font-bold text-slate-400",
-        children: "잠깐만요, 준비 중이에요~"
-      }, void 0, false)]
-    }, void 0, true);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "w-full h-full flex flex-col items-center justify-center gap-4 p-4"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "w-20 h-20 border-4 border-green-100 border-t-green-500 rounded-full animate-spin"
+    }), /*#__PURE__*/React.createElement("p", {
+      className: "txt-xl font-bold text-slate-400"
+    }, "잠깐만요, 준비 중이에요~"));
   }
 
   /* 시작 */
   if (phase === 'start') {
-    return /*#__PURE__*/_jsxDEV("div", {
+    return /*#__PURE__*/React.createElement("div", {
       className: "w-full h-full flex flex-col items-center justify-center p-3 sm:p-5 relative overflow-hidden",
       style: {
         background: 'linear-gradient(145deg,#f0fdf4 0%,#ecfeff 100%)'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "absolute top-4 left-4 opacity-10 float emoji-xl"
+    }, "🖊️"), /*#__PURE__*/React.createElement("div", {
+      className: "absolute bottom-8 right-4 opacity-10 float emoji-xl",
+      style: {
+        animationDelay: '.8s'
+      }
+    }, "🌿"), /*#__PURE__*/React.createElement("div", {
+      className: "float shrink-0"
+    }, /*#__PURE__*/React.createElement(Mascot, {
+      size: 90
+    })), /*#__PURE__*/React.createElement("h1", {
+      className: "txt-hero font-bold text-slate-900 text-center shrink-0 word-keep"
+    }, "꾸며주는 말 ", /*#__PURE__*/React.createElement("span", {
+      className: "text-green-500"
+    }, "탐험대"), " ✨"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 mb-3 sm:mb-4 shrink-0"
+    }, "문장을 더 생생하게 만들어봐요!"), /*#__PURE__*/React.createElement("div", {
+      className: "card card-green w-full max-w-sm p-4 sm:p-6 shadow-xl shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-center font-bold text-green-500 mb-2 txt-md"
+    }, "📝 내 이름을 골라요"), /*#__PURE__*/React.createElement("select", {
+      value: student,
+      onChange: function (e) {
+        setStudent(e.target.value);
       },
-      children: [/*#__PURE__*/_jsxDEV("div", {
-        className: "absolute top-4 left-4 opacity-10 float emoji-xl",
-        children: "🖊️"
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "absolute bottom-8 right-4 opacity-10 float emoji-xl",
-        style: {
-          animationDelay: '.8s'
-        },
-        children: "🌿"
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "float shrink-0",
-        children: /*#__PURE__*/_jsxDEV(Mascot, {
-          size: 90
-        }, void 0, false)
-      }, void 0, false), /*#__PURE__*/_jsxDEV("h1", {
-        className: "txt-hero font-bold text-slate-900 text-center shrink-0 word-keep",
-        children: ["꾸며주는 말 ", /*#__PURE__*/_jsxDEV("span", {
-          className: "text-green-500",
-          children: "탐험대"
-        }, void 0, false), " ✨"]
-      }, void 0, true), /*#__PURE__*/_jsxDEV("p", {
-        className: "txt-md font-bold text-slate-500 mb-3 sm:mb-4 shrink-0",
-        children: "문장을 더 생생하게 만들어봐요!"
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "card card-green w-full max-w-sm p-4 sm:p-6 shadow-xl shrink-0",
-        children: [/*#__PURE__*/_jsxDEV("p", {
-          className: "text-center font-bold text-green-500 mb-2 txt-md",
-          children: "📝 내 이름을 골라요"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("select", {
-          value: student,
-          onChange: function (e) {
-            setStudent(e.target.value);
-          },
-          className: "w-full p-3 mb-3 bg-slate-50 border-2 border-slate-100 rounded-2xl txt-2xl font-bold text-slate-800 text-center focus:outline-none focus:border-green-400",
-          children: students.map(function (s) {
-            return /*#__PURE__*/_jsxDEV("option", {
-              value: s,
-              children: s
-            }, s, false);
-          })
-        }, void 0, false), !micReady ? /*#__PURE__*/_jsxDEV("button", {
-          onClick: requestMic,
-          className: "btn w-full py-3 mb-2 bg-green-50 text-green-700 border-2 border-green-200 rounded-2xl font-bold txt-md",
-          children: "🎙️ 마이크 준비하기"
-        }, void 0, false) : /*#__PURE__*/_jsxDEV("p", {
-          className: "text-center text-emerald-600 font-bold txt-md mb-2",
-          children: "✅ 마이크 준비 완료!"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            setPhase('intro');
-          },
-          className: "btn w-full py-3 sm:py-4 bg-green-500 text-white rounded-2xl font-bold txt-3xl shadow-lg hover:bg-green-600",
-          children: "시작하기 ▶"
-        }, void 0, false), hasResume && /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            restoreProgress();
-          },
-          className: "btn w-full mt-2 py-3 bg-emerald-50 text-emerald-700 border-2 border-emerald-200 rounded-2xl font-bold txt-md",
-          children: "이어서 하기 ▶"
-        }, void 0, false)]
-      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex items-center gap-2 mt-3 shrink-0",
-        children: [/*#__PURE__*/_jsxDEV("button", {
-          onClick: toggleSound,
-          className: "btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 shadow-sm txt-2xl " + (soundOn ? 'bg-green-100 text-green-600 border-green-200' : 'bg-white text-slate-300 border-slate-100'),
-          children: soundOn ? '🔊' : '🔇'
-        }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-          className: "text-slate-500 txt-md font-bold",
-          children: ["스피커: ", soundOn ? '켜짐' : '꺼짐']
-        }, void 0, true)]
-      }, void 0, true), !isStudentMode && /*#__PURE__*/_jsxDEV("button", {
-        onClick: openCfg,
-        className: "mt-3 text-sm font-bold text-slate-400 underline",
-        children: "⚙️ 선생님 설정"
-      }, void 0, false), showCfg && /*#__PURE__*/_jsxDEV("div", {
-        className: "fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4",
-        onClick: function () {
-          setShowCfg(false);
-        },
-        children: /*#__PURE__*/_jsxDEV("div", {
-          className: "bg-white rounded-3xl p-6 w-full max-w-md text-left",
-          onClick: function (e) {
-            e.stopPropagation();
-          },
-          children: [/*#__PURE__*/_jsxDEV("h2", {
-            className: "txt-2xl font-bold text-green-600 mb-2",
-            children: "⚙️ 선생님 설정"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-slate-500 mb-3",
-            children: "내 구글 시트를 웹앱으로 배포해 만든 주소(끝이 /exec)를 붙여넣고 연결하기를 누르세요. 연결하면 학생 활동이 내 시트에 저장됩니다."
-          }, void 0, false), /*#__PURE__*/_jsxDEV("input", {
-            value: cfgUrl,
-            onChange: function (e) {
-              setCfgUrl(e.target.value);
-            },
-            placeholder: "https://script.google.com/macros/s/.../exec",
-            className: "w-full p-3 mb-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-base font-bold text-slate-700 focus:outline-none focus:border-green-400"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex gap-2 mb-3",
-            children: [/*#__PURE__*/_jsxDEV("button", {
-              onClick: connectServer,
-              className: "btn flex-1 py-3 bg-green-500 text-white rounded-2xl font-bold txt-md",
-              children: "연결하기"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-              onClick: function () {
-                setShowCfg(false);
-              },
-              className: "btn py-3 px-5 bg-slate-100 text-slate-500 rounded-2xl font-bold txt-md",
-              children: "닫기"
-            }, void 0, false)]
-          }, void 0, true), stuLink && /*#__PURE__*/_jsxDEV("div", {
-            className: "bg-slate-50 rounded-2xl p-3",
-            children: [/*#__PURE__*/_jsxDEV("p", {
-              className: "text-sm font-bold text-slate-500 mb-2",
-              children: "학생용 입장 주소 (학생들에게 나눠 주세요)"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "flex gap-2 items-center",
-              children: [/*#__PURE__*/_jsxDEV("input", {
-                readOnly: true,
-                value: stuLink,
-                className: "flex-1 p-2 bg-white border-2 border-slate-200 rounded-xl text-xs font-bold text-slate-600"
-              }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-                onClick: copyStuLink,
-                className: "btn py-2 px-4 bg-green-100 text-green-700 rounded-xl font-bold text-sm",
-                children: "복사"
-              }, void 0, false)]
-            }, void 0, true)]
-          }, void 0, true)]
-        }, void 0, true)
-      }, void 0, false)]
-    }, void 0, true);
+      className: "w-full p-3 mb-3 bg-slate-50 border-2 border-slate-100 rounded-2xl txt-2xl font-bold text-slate-800 text-center focus:outline-none focus:border-green-400"
+    }, students.map(function (s) {
+      return /*#__PURE__*/React.createElement("option", {
+        key: s,
+        value: s
+      }, s);
+    })), !micReady ? /*#__PURE__*/React.createElement("button", {
+      onClick: requestMic,
+      className: "btn w-full py-3 mb-2 bg-green-50 text-green-700 border-2 border-green-200 rounded-2xl font-bold txt-md"
+    }, "🎙️ 마이크 준비하기") : /*#__PURE__*/React.createElement("p", {
+      className: "text-center text-emerald-600 font-bold txt-md mb-2"
+    }, "✅ 마이크 준비 완료!"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        setPhase('intro');
+      },
+      className: "btn w-full py-3 sm:py-4 bg-green-500 text-white rounded-2xl font-bold txt-3xl shadow-lg hover:bg-green-600"
+    }, "시작하기 ▶"), hasResume && /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        restoreProgress();
+      },
+      className: "btn w-full mt-2 py-3 bg-emerald-50 text-emerald-700 border-2 border-emerald-200 rounded-2xl font-bold txt-md"
+    }, "이어서 하기 ▶")), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2 mt-3 shrink-0"
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: toggleSound,
+      className: "btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 shadow-sm txt-2xl " + (soundOn ? 'bg-green-100 text-green-600 border-green-200' : 'bg-white text-slate-300 border-slate-100')
+    }, soundOn ? '🔊' : '🔇'), /*#__PURE__*/React.createElement("p", {
+      className: "text-slate-500 txt-md font-bold"
+    }, "스피커: ", soundOn ? '켜짐' : '꺼짐')), !isStudentMode && /*#__PURE__*/React.createElement("button", {
+      onClick: openCfg,
+      className: "mt-3 text-sm font-bold text-slate-400 underline"
+    }, "⚙️ 선생님 설정"), showCfg && /*#__PURE__*/React.createElement("div", {
+      className: "fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4",
+      onClick: function () {
+        setShowCfg(false);
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "bg-white rounded-3xl p-6 w-full max-w-md text-left",
+      onClick: function (e) {
+        e.stopPropagation();
+      }
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: "txt-2xl font-bold text-green-600 mb-2"
+    }, "⚙️ 선생님 설정"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 mb-3"
+    }, "내 구글 시트를 웹앱으로 배포해 만든 주소(끝이 /exec)를 붙여넣고 연결하기를 누르세요. 연결하면 학생 활동이 내 시트에 저장됩니다."), /*#__PURE__*/React.createElement("input", {
+      value: cfgUrl,
+      onChange: function (e) {
+        setCfgUrl(e.target.value);
+      },
+      placeholder: "https://script.google.com/macros/s/.../exec",
+      className: "w-full p-3 mb-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-base font-bold text-slate-700 focus:outline-none focus:border-green-400"
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-2 mb-3"
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: connectServer,
+      className: "btn flex-1 py-3 bg-green-500 text-white rounded-2xl font-bold txt-md"
+    }, "연결하기"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        setShowCfg(false);
+      },
+      className: "btn py-3 px-5 bg-slate-100 text-slate-500 rounded-2xl font-bold txt-md"
+    }, "닫기")), stuLink && /*#__PURE__*/React.createElement("div", {
+      className: "bg-slate-50 rounded-2xl p-3"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-sm font-bold text-slate-500 mb-2"
+    }, "학생용 입장 주소 (학생들에게 나눠 주세요)"), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-2 items-center"
+    }, /*#__PURE__*/React.createElement("input", {
+      readOnly: true,
+      value: stuLink,
+      className: "flex-1 p-2 bg-white border-2 border-slate-200 rounded-xl text-xs font-bold text-slate-600"
+    }), /*#__PURE__*/React.createElement("button", {
+      onClick: copyStuLink,
+      className: "btn py-2 px-4 bg-green-100 text-green-700 rounded-xl font-bold text-sm"
+    }, "복사"))))));
   }
 
   /* 인트로 */
   if (phase === 'intro') {
-    return /*#__PURE__*/_jsxDEV("div", {
+    return /*#__PURE__*/React.createElement("div", {
       className: "w-full h-full flex flex-col",
       style: {
         background: '#f0fdf4'
+      }
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "🌿 공부 약속",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col items-center justify-center text-center px-4 py-3 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "inline-block bg-green-100 text-green-700 font-bold px-4 py-2 rounded-full mb-3 txt-md shrink-0"
+    }, "📝 오늘의 공부 약속"), /*#__PURE__*/React.createElement("h2", {
+      className: "txt-3xl font-bold text-slate-800 mb-3 sm:mb-4 leading-tight word-keep shrink-0"
+    }, "꾸며주는 말을 넣어", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+      className: "text-green-500"
+    }, "문장을 더 생생하게!")), /*#__PURE__*/React.createElement("div", {
+      className: "card card-green p-3 sm:p-4 max-w-xl mx-auto mb-4 txt-md font-bold text-slate-500 word-keep shrink-0"
+    }, "모양이나 소리를 나타내는 말을 넣으면", /*#__PURE__*/React.createElement("br", null), "문장이 훨씬 재미있어져요! 🎒"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        setPhase('level_select');
       },
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "🌿 공부 약속",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col items-center justify-center text-center px-4 py-3 min-h-0 overflow-hidden",
-        children: [/*#__PURE__*/_jsxDEV("div", {
-          className: "inline-block bg-green-100 text-green-700 font-bold px-4 py-2 rounded-full mb-3 txt-md shrink-0",
-          children: "📝 오늘의 공부 약속"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("h2", {
-          className: "txt-3xl font-bold text-slate-800 mb-3 sm:mb-4 leading-tight word-keep shrink-0",
-          children: ["꾸며주는 말을 넣어", /*#__PURE__*/_jsxDEV("br", {}, void 0, false), /*#__PURE__*/_jsxDEV("span", {
-            className: "text-green-500",
-            children: "문장을 더 생생하게!"
-          }, void 0, false)]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-          className: "card card-green p-3 sm:p-4 max-w-xl mx-auto mb-4 txt-md font-bold text-slate-500 word-keep shrink-0",
-          children: ["모양이나 소리를 나타내는 말을 넣으면", /*#__PURE__*/_jsxDEV("br", {}, void 0, false), "문장이 훨씬 재미있어져요! 🎒"]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            setPhase('level_select');
-          },
-          className: "btn w-full max-w-sm py-3 sm:py-4 bg-green-500 text-white rounded-2xl font-bold txt-2xl shadow-lg hover:bg-green-600 shrink-0",
-          children: "탐험 시작! ➡️"
-        }, void 0, false)]
-      }, void 0, true)]
-    }, void 0, true);
+      className: "btn w-full max-w-sm py-3 sm:py-4 bg-green-500 text-white rounded-2xl font-bold txt-2xl shadow-lg hover:bg-green-600 shrink-0"
+    }, "탐험 시작! ➡️")));
   }
 
   /* 레벨 선택 */
   if (phase === 'level_select') {
     const levels = [[3, '🌱', '짧게', '문제 3개 + 녹음 1번'], [5, '🌿', '보통', '문제 5개 + 녹음 1번'], [10, '🌳', '도전', '문제 10개 + 녹음 2번']];
-    return /*#__PURE__*/_jsxDEV("div", {
-      className: "w-full h-full flex flex-col bg-white",
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "📚 탐험 수 선택",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col items-center justify-center px-4 py-3 text-center min-h-0 overflow-hidden",
-        children: [/*#__PURE__*/_jsxDEV("h2", {
-          className: "txt-2xl font-bold text-slate-800 mb-2 word-keep shrink-0",
-          children: "몇 개를 탐험할까요?"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-          className: "txt-md font-bold text-slate-500 mb-4 sm:mb-6 shrink-0",
-          children: "난이도를 골라요!"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-          className: "flex flex-col gap-3 w-full max-w-md shrink-0",
-          children: levels.map(function (item) {
-            const n = item[0],
-              icon = item[1],
-              title = item[2],
-              sub = item[3];
-            return /*#__PURE__*/_jsxDEV("button", {
-              onClick: function () {
-                handleLevel(n);
-              },
-              className: "btn py-3 sm:py-4 bg-white border-4 border-green-100 hover:border-green-400 hover:bg-green-50 rounded-3xl font-bold text-green-600 shadow-md flex items-center justify-between px-4 sm:px-6 gap-2 sm:gap-3",
-              children: [/*#__PURE__*/_jsxDEV("span", {
-                className: "emoji-md",
-                children: icon
-              }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-                className: "flex-1 text-left",
-                children: [/*#__PURE__*/_jsxDEV("div", {
-                  className: "txt-2xl font-bold",
-                  children: [n, "개 탐험"]
-                }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-                  className: "txt-md text-slate-500 font-bold",
-                  children: sub
-                }, void 0, false)]
-              }, void 0, true), /*#__PURE__*/_jsxDEV("span", {
-                className: "txt-md text-slate-500 font-bold",
-                children: title
-              }, void 0, false)]
-            }, n, true);
-          })
-        }, void 0, false)]
-      }, void 0, true)]
-    }, void 0, true);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "w-full h-full flex flex-col bg-white"
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "📚 탐험 수 선택",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col items-center justify-center px-4 py-3 text-center min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: "txt-2xl font-bold text-slate-800 mb-2 word-keep shrink-0"
+    }, "몇 개를 탐험할까요?"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 mb-4 sm:mb-6 shrink-0"
+    }, "난이도를 골라요!"), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col gap-3 w-full max-w-md shrink-0"
+    }, levels.map(function (item) {
+      const n = item[0],
+        icon = item[1],
+        title = item[2],
+        sub = item[3];
+      return /*#__PURE__*/React.createElement("button", {
+        key: n,
+        onClick: function () {
+          handleLevel(n);
+        },
+        className: "btn py-3 sm:py-4 bg-white border-4 border-green-100 hover:border-green-400 hover:bg-green-50 rounded-3xl font-bold text-green-600 shadow-md flex items-center justify-between px-4 sm:px-6 gap-2 sm:gap-3"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "emoji-md"
+      }, icon), /*#__PURE__*/React.createElement("div", {
+        className: "flex-1 text-left"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "txt-2xl font-bold"
+      }, n, "개 탐험"), /*#__PURE__*/React.createElement("div", {
+        className: "txt-md text-slate-500 font-bold"
+      }, sub)), /*#__PURE__*/React.createElement("span", {
+        className: "txt-md text-slate-500 font-bold"
+      }, title));
+    }))));
   }
 
   /* 개념 학습 - 설명 */
   if (phase === 'concept' && conceptStep === 'explain') {
     const w = conceptList[conceptIdx] || WORD_DB[0];
     const totalConcept = conceptList.length;
-    return /*#__PURE__*/_jsxDEV("div", {
+    return /*#__PURE__*/React.createElement("div", {
       className: "w-full h-full flex flex-col",
       style: {
         background: '#f8fffb'
+      }
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "💡 꾸며주는 말 배우기",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome,
+      progress: {
+        current: conceptIdx + 1,
+        total: totalConcept
+      }
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col px-3 sm:px-4 py-2 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "card card-green w-full max-w-2xl mx-auto p-3 sm:p-5 flex flex-col items-center text-center flex-1 min-h-0 justify-center"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "txt-md font-bold px-3 py-1.5 rounded-2xl mb-2 shrink-0 " + (w.cat === '모양' ? 'bg-green-100 text-green-700' : 'bg-teal-100 text-teal-700')
+    }, w.cat === '모양' ? '👀 모양을 꾸며주는 말' : '👂 소리를 꾸며주는 말'), /*#__PURE__*/React.createElement("div", {
+      className: "bg-green-50 border-2 border-green-100 rounded-2xl p-2 sm:p-3 mb-2 w-full shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-xl font-bold text-slate-700 italic word-keep text-center"
+    }, "\"", w.ex, "\"")), /*#__PURE__*/React.createElement("div", {
+      className: "emoji-xl shrink-0 float"
+    }, w.emoji), /*#__PURE__*/React.createElement("h3", {
+      className: "txt-hero font-bold text-green-600 my-1 shrink-0"
+    }, "\"", w.id, "\""), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 word-keep shrink-0"
+    }, w.desc)), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        if (conceptIdx < totalConcept - 1) setConceptIdx(function (c) {
+          return c + 1;
+        });else startConceptPractice();
       },
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "💡 꾸며주는 말 배우기",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome,
-        progress: {
-          current: conceptIdx + 1,
-          total: totalConcept
-        }
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col px-3 sm:px-4 py-2 min-h-0 overflow-hidden",
-        children: [/*#__PURE__*/_jsxDEV("div", {
-          className: "card card-green w-full max-w-2xl mx-auto p-3 sm:p-5 flex flex-col items-center text-center flex-1 min-h-0 justify-center",
-          children: [/*#__PURE__*/_jsxDEV("span", {
-            className: "txt-md font-bold px-3 py-1.5 rounded-2xl mb-2 shrink-0 " + (w.cat === '모양' ? 'bg-green-100 text-green-700' : 'bg-teal-100 text-teal-700'),
-            children: w.cat === '모양' ? '👀 모양을 꾸며주는 말' : '👂 소리를 꾸며주는 말'
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "bg-green-50 border-2 border-green-100 rounded-2xl p-2 sm:p-3 mb-2 w-full shrink-0",
-            children: /*#__PURE__*/_jsxDEV("p", {
-              className: "txt-xl font-bold text-slate-700 italic word-keep text-center",
-              children: ["\"", w.ex, "\""]
-            }, void 0, true)
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "emoji-xl shrink-0 float",
-            children: w.emoji
-          }, void 0, false), /*#__PURE__*/_jsxDEV("h3", {
-            className: "txt-hero font-bold text-green-600 my-1 shrink-0",
-            children: ["\"", w.id, "\""]
-          }, void 0, true), /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-slate-500 word-keep shrink-0",
-            children: w.desc
-          }, void 0, false)]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            if (conceptIdx < totalConcept - 1) setConceptIdx(function (c) {
-              return c + 1;
-            });else startConceptPractice();
-          },
-          className: "btn mt-2 shrink-0 w-full max-w-2xl mx-auto py-3 rounded-2xl font-bold txt-2xl shadow-lg text-white bg-green-600 hover:bg-green-700",
-          children: conceptIdx < totalConcept - 1 ? '다음 설명 보기 ➡️' : '연습해보기! 🎯'
-        }, void 0, false)]
-      }, void 0, true)]
-    }, void 0, true);
+      className: "btn mt-2 shrink-0 w-full max-w-2xl mx-auto py-3 rounded-2xl font-bold txt-2xl shadow-lg text-white bg-green-600 hover:bg-green-700"
+    }, conceptIdx < totalConcept - 1 ? '다음 설명 보기 ➡️' : '연습해보기! 🎯')));
   }
 
   /* 개념 연습 - 드래그 분류 */
@@ -2523,165 +2450,137 @@ function App() {
     const placedSound = practiceItems.filter(function (it) {
       return it.placed === '소리' && it.correct;
     });
-    return /*#__PURE__*/_jsxDEV("div", {
+    return /*#__PURE__*/React.createElement("div", {
       className: "w-full h-full flex flex-col",
       style: {
         background: '#f8fffb'
+      }
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "🎯 분류 연습",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col px-3 sm:px-4 py-2 min-h-0 overflow-hidden relative"
+    }, practiceFb && /*#__PURE__*/React.createElement("div", {
+      className: "absolute inset-0 z-30 flex items-center justify-center pointer-events-none px-4"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "pop-in card border-4 p-4 sm:p-6 max-w-md w-full text-center " + (practiceFb.ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400'),
+      style: {
+        boxShadow: '0 20px 50px rgba(0,0,0,0.2)'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "emoji-lg mb-2"
+    }, practiceFb.ok ? '🎉' : '🤔'), /*#__PURE__*/React.createElement("p", {
+      className: "txt-3xl font-bold mb-2 " + (practiceFb.ok ? 'text-emerald-600' : 'text-rose-600')
+    }, practiceFb.ok ? '정답이에요!' : '아쉬워요!'), /*#__PURE__*/React.createElement("p", {
+      className: "txt-xl font-bold text-slate-700 word-keep"
+    }, practiceFb.msg), !practiceFb.ok && /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-amber-600 mt-2"
+    }, "💡 다시 해볼까요?"))), /*#__PURE__*/React.createElement("p", {
+      className: "text-center txt-xl font-bold text-slate-700 mb-1 shrink-0 word-keep"
+    }, "👇 단어를 알맞은 곳으로 끌어다 놓아요!"), /*#__PURE__*/React.createElement("p", {
+      className: "text-center txt-md font-bold text-amber-600 mb-2 shrink-0"
+    }, "💡 틀려도 괜찮아요. 다시 시도할 수 있어요!"), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-2 justify-center mb-2 shrink-0 px-1"
+    }, practiceItems.map(function (it, i) {
+      if (it.placed) return null;
+      return /*#__PURE__*/React.createElement("div", {
+        key: i,
+        draggable: true,
+        onDragStart: function () {
+          handleDragStart(i);
+        },
+        onTouchStart: function () {
+          handleTouchStart(i);
+        },
+        onTouchEnd: handleTouchEnd,
+        className: "drag-item card card-amber px-3 py-2 " + (practiceShake === i ? 'shake' : ''),
+        style: {
+          background: '#fffbeb'
+        }
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "emoji-md text-center"
+      }, it.emoji), /*#__PURE__*/React.createElement("div", {
+        className: "txt-xl font-bold text-amber-700 text-center"
+      }, it.word));
+    }), practiceItems.length > 0 && practiceItems.every(function (p) {
+      return p.placed;
+    }) && /*#__PURE__*/React.createElement("div", {
+      className: "txt-2xl font-bold text-emerald-600 py-3"
+    }, "✨ 모두 분류 완료!")), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-2 gap-2 sm:gap-3 flex-1 min-h-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      "data-dropzone": "모양",
+      onDragOver: function (e) {
+        e.preventDefault();
+        e.currentTarget.classList.add('drag-over');
       },
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "🎯 분류 연습",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col px-3 sm:px-4 py-2 min-h-0 overflow-hidden relative",
-        children: [practiceFb && /*#__PURE__*/_jsxDEV("div", {
-          className: "absolute inset-0 z-30 flex items-center justify-center pointer-events-none px-4",
-          children: /*#__PURE__*/_jsxDEV("div", {
-            className: "pop-in card border-4 p-4 sm:p-6 max-w-md w-full text-center " + (practiceFb.ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400'),
-            style: {
-              boxShadow: '0 20px 50px rgba(0,0,0,0.2)'
-            },
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "emoji-lg mb-2",
-              children: practiceFb.ok ? '🎉' : '🤔'
-            }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-              className: "txt-3xl font-bold mb-2 " + (practiceFb.ok ? 'text-emerald-600' : 'text-rose-600'),
-              children: practiceFb.ok ? '정답이에요!' : '아쉬워요!'
-            }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-              className: "txt-xl font-bold text-slate-700 word-keep",
-              children: practiceFb.msg
-            }, void 0, false), !practiceFb.ok && /*#__PURE__*/_jsxDEV("p", {
-              className: "txt-md font-bold text-amber-600 mt-2",
-              children: "💡 다시 해볼까요?"
-            }, void 0, false)]
-          }, void 0, true)
-        }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-          className: "text-center txt-xl font-bold text-slate-700 mb-1 shrink-0 word-keep",
-          children: "👇 단어를 알맞은 곳으로 끌어다 놓아요!"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-          className: "text-center txt-md font-bold text-amber-600 mb-2 shrink-0",
-          children: "💡 틀려도 괜찮아요. 다시 시도할 수 있어요!"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-          className: "flex flex-wrap gap-2 justify-center mb-2 shrink-0 px-1",
-          children: [practiceItems.map(function (it, i) {
-            if (it.placed) return null;
-            return /*#__PURE__*/_jsxDEV("div", {
-              draggable: true,
-              onDragStart: function () {
-                handleDragStart(i);
-              },
-              onTouchStart: function () {
-                handleTouchStart(i);
-              },
-              onTouchEnd: handleTouchEnd,
-              className: "drag-item card card-amber px-3 py-2 " + (practiceShake === i ? 'shake' : ''),
-              style: {
-                background: '#fffbeb'
-              },
-              children: [/*#__PURE__*/_jsxDEV("div", {
-                className: "emoji-md text-center",
-                children: it.emoji
-              }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-                className: "txt-xl font-bold text-amber-700 text-center",
-                children: it.word
-              }, void 0, false)]
-            }, i, true);
-          }), practiceItems.length > 0 && practiceItems.every(function (p) {
-            return p.placed;
-          }) && /*#__PURE__*/_jsxDEV("div", {
-            className: "txt-2xl font-bold text-emerald-600 py-3",
-            children: "✨ 모두 분류 완료!"
-          }, void 0, false)]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-          className: "grid grid-cols-2 gap-2 sm:gap-3 flex-1 min-h-0",
-          children: [/*#__PURE__*/_jsxDEV("div", {
-            "data-dropzone": "모양",
-            onDragOver: function (e) {
-              e.preventDefault();
-              e.currentTarget.classList.add('drag-over');
-            },
-            onDragLeave: function (e) {
-              e.currentTarget.classList.remove('drag-over');
-            },
-            onDrop: function (e) {
-              e.preventDefault();
-              e.currentTarget.classList.remove('drag-over');
-              handleDrop('모양');
-            },
-            className: "card card-green flex flex-col items-center p-2 sm:p-3 overflow-hidden",
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "txt-2xl font-bold text-green-700 shrink-0",
-              children: "👀 모양"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "txt-md font-bold text-green-600 mb-1 shrink-0",
-              children: "눈으로 보는 모습"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "flex flex-wrap gap-1 sm:gap-2 justify-center w-full content-start flex-1 overflow-hidden",
-              children: [placedShape.map(function (it, i) {
-                return /*#__PURE__*/_jsxDEV("div", {
-                  className: "bg-white px-2 py-1 rounded-xl border-2 border-emerald-200 pop-in",
-                  children: /*#__PURE__*/_jsxDEV("span", {
-                    className: "txt-md font-bold text-emerald-700",
-                    children: [it.emoji, " ", it.word]
-                  }, void 0, true)
-                }, i, false);
-              }), placedShape.length === 0 && /*#__PURE__*/_jsxDEV("p", {
-                className: "text-slate-300 txt-md font-bold self-center",
-                children: "여기로 끌어요"
-              }, void 0, false)]
-            }, void 0, true)]
-          }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-            "data-dropzone": "소리",
-            onDragOver: function (e) {
-              e.preventDefault();
-              e.currentTarget.classList.add('drag-over');
-            },
-            onDragLeave: function (e) {
-              e.currentTarget.classList.remove('drag-over');
-            },
-            onDrop: function (e) {
-              e.preventDefault();
-              e.currentTarget.classList.remove('drag-over');
-              handleDrop('소리');
-            },
-            className: "card card-teal flex flex-col items-center p-2 sm:p-3 overflow-hidden",
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "txt-2xl font-bold text-teal-700 shrink-0",
-              children: "👂 소리"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "txt-md font-bold text-teal-600 mb-1 shrink-0",
-              children: "귀로 듣는 소리"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "flex flex-wrap gap-1 sm:gap-2 justify-center w-full content-start flex-1 overflow-hidden",
-              children: [placedSound.map(function (it, i) {
-                return /*#__PURE__*/_jsxDEV("div", {
-                  className: "bg-white px-2 py-1 rounded-xl border-2 border-emerald-200 pop-in",
-                  children: /*#__PURE__*/_jsxDEV("span", {
-                    className: "txt-md font-bold text-emerald-700",
-                    children: [it.emoji, " ", it.word]
-                  }, void 0, true)
-                }, i, false);
-              }), placedSound.length === 0 && /*#__PURE__*/_jsxDEV("p", {
-                className: "text-slate-300 txt-md font-bold self-center",
-                children: "여기로 끌어요"
-              }, void 0, false)]
-            }, void 0, true)]
-          }, void 0, true)]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            setQIdx(0);
-            setPhase('activity');
-          },
-          disabled: !allPracticePlaced,
-          className: "btn mt-2 shrink-0 w-full py-3 rounded-2xl font-bold txt-2xl shadow-lg text-white bg-green-600 hover:bg-green-700 disabled:bg-slate-300",
-          children: allPracticePlaced ? '퀴즈 시작하기! 🎯' : practiceItems.filter(function (p) {
-            return p.placed;
-          }).length + '/' + practiceItems.length + ' 분류 완료'
-        }, void 0, false)]
-      }, void 0, true)]
-    }, void 0, true);
+      onDragLeave: function (e) {
+        e.currentTarget.classList.remove('drag-over');
+      },
+      onDrop: function (e) {
+        e.preventDefault();
+        e.currentTarget.classList.remove('drag-over');
+        handleDrop('모양');
+      },
+      className: "card card-green flex flex-col items-center p-2 sm:p-3 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "txt-2xl font-bold text-green-700 shrink-0"
+    }, "👀 모양"), /*#__PURE__*/React.createElement("div", {
+      className: "txt-md font-bold text-green-600 mb-1 shrink-0"
+    }, "눈으로 보는 모습"), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1 sm:gap-2 justify-center w-full content-start flex-1 overflow-hidden"
+    }, placedShape.map(function (it, i) {
+      return /*#__PURE__*/React.createElement("div", {
+        key: i,
+        className: "bg-white px-2 py-1 rounded-xl border-2 border-emerald-200 pop-in"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "txt-md font-bold text-emerald-700"
+      }, it.emoji, " ", it.word));
+    }), placedShape.length === 0 && /*#__PURE__*/React.createElement("p", {
+      className: "text-slate-300 txt-md font-bold self-center"
+    }, "여기로 끌어요"))), /*#__PURE__*/React.createElement("div", {
+      "data-dropzone": "소리",
+      onDragOver: function (e) {
+        e.preventDefault();
+        e.currentTarget.classList.add('drag-over');
+      },
+      onDragLeave: function (e) {
+        e.currentTarget.classList.remove('drag-over');
+      },
+      onDrop: function (e) {
+        e.preventDefault();
+        e.currentTarget.classList.remove('drag-over');
+        handleDrop('소리');
+      },
+      className: "card card-teal flex flex-col items-center p-2 sm:p-3 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "txt-2xl font-bold text-teal-700 shrink-0"
+    }, "👂 소리"), /*#__PURE__*/React.createElement("div", {
+      className: "txt-md font-bold text-teal-600 mb-1 shrink-0"
+    }, "귀로 듣는 소리"), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1 sm:gap-2 justify-center w-full content-start flex-1 overflow-hidden"
+    }, placedSound.map(function (it, i) {
+      return /*#__PURE__*/React.createElement("div", {
+        key: i,
+        className: "bg-white px-2 py-1 rounded-xl border-2 border-emerald-200 pop-in"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "txt-md font-bold text-emerald-700"
+      }, it.emoji, " ", it.word));
+    }), placedSound.length === 0 && /*#__PURE__*/React.createElement("p", {
+      className: "text-slate-300 txt-md font-bold self-center"
+    }, "여기로 끌어요")))), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        setQIdx(0);
+        setPhase('activity');
+      },
+      disabled: !allPracticePlaced,
+      className: "btn mt-2 shrink-0 w-full py-3 rounded-2xl font-bold txt-2xl shadow-lg text-white bg-green-600 hover:bg-green-700 disabled:bg-slate-300"
+    }, allPracticePlaced ? '퀴즈 시작하기! 🎯' : practiceItems.filter(function (p) {
+      return p.placed;
+    }).length + '/' + practiceItems.length + ' 분류 완료')));
   }
 
   /* 퀴즈 */
@@ -2694,132 +2593,103 @@ function App() {
       }, 0);
       return null;
     }
-    return /*#__PURE__*/_jsxDEV("div", {
-      className: "w-full h-full flex flex-col bg-white",
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: reviewMode ? '🔄 다시 풀기' : '🧩 꾸며주는 말 퀴즈',
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome,
-        progress: {
-          current: qIdx + 1,
-          total: list.length
+    return /*#__PURE__*/React.createElement("div", {
+      className: "w-full h-full flex flex-col bg-white"
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: reviewMode ? '🔄 다시 풀기' : '🧩 꾸며주는 말 퀴즈',
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome,
+      progress: {
+        current: qIdx + 1,
+        total: list.length
+      }
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col px-2 sm:px-4 py-2 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "card card-green w-full max-w-3xl mx-auto p-3 sm:p-5 text-center flex flex-col flex-1 min-h-0 justify-center"
+    }, !fb ? /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col h-full justify-center"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col justify-center min-h-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "emoji-xl mb-2 shrink-0"
+    }, q.img), /*#__PURE__*/React.createElement("div", {
+      className: "bg-green-50 border-2 border-green-100 rounded-2xl p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-2xl font-bold text-slate-800 word-keep leading-relaxed text-center"
+    }, q.before, "\xA0", /*#__PURE__*/React.createElement("span", {
+      className: "inline-block bg-white border-b-4 border-green-400 px-3 sm:px-5 py-1 mx-1 rounded-xl text-green-500 font-bold"
+    }, "( ? )"), "\xA0", q.after))), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-2 gap-2 sm:gap-4 shrink-0 mb-2"
+    }, q.opts.map(function (o, i) {
+      return /*#__PURE__*/React.createElement("button", {
+        key: i,
+        onClick: function () {
+          checkAns(o);
+        },
+        className: "btn py-3 sm:py-5 bg-slate-50 hover:bg-green-50 rounded-3xl txt-2xl font-bold text-slate-700",
+        style: {
+          border: '3px solid #f1f5f9'
         }
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col px-2 sm:px-4 py-2 min-h-0 overflow-hidden",
-        children: /*#__PURE__*/_jsxDEV("div", {
-          className: "card card-green w-full max-w-3xl mx-auto p-3 sm:p-5 text-center flex flex-col flex-1 min-h-0 justify-center",
-          children: !fb ? /*#__PURE__*/_jsxDEV("div", {
-            className: "flex flex-col h-full justify-center",
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "flex-1 flex flex-col justify-center min-h-0",
-              children: [/*#__PURE__*/_jsxDEV("div", {
-                className: "emoji-xl mb-2 shrink-0",
-                children: q.img
-              }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-                className: "bg-green-50 border-2 border-green-100 rounded-2xl p-3 sm:p-4 mb-3 sm:mb-4 shrink-0",
-                children: /*#__PURE__*/_jsxDEV("p", {
-                  className: "txt-2xl font-bold text-slate-800 word-keep leading-relaxed text-center",
-                  children: [q.before, "\xA0", /*#__PURE__*/_jsxDEV("span", {
-                    className: "inline-block bg-white border-b-4 border-green-400 px-3 sm:px-5 py-1 mx-1 rounded-xl text-green-500 font-bold",
-                    children: "( ? )"
-                  }, void 0, false), "\xA0", q.after]
-                }, void 0, true)
-              }, void 0, false)]
-            }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-              className: "grid grid-cols-2 gap-2 sm:gap-4 shrink-0 mb-2",
-              children: q.opts.map(function (o, i) {
-                return /*#__PURE__*/_jsxDEV("button", {
-                  onClick: function () {
-                    checkAns(o);
-                  },
-                  className: "btn py-3 sm:py-5 bg-slate-50 hover:bg-green-50 rounded-3xl txt-2xl font-bold text-slate-700",
-                  style: {
-                    border: '3px solid #f1f5f9'
-                  },
-                  children: o
-                }, i, false);
-              })
-            }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-              className: "text-amber-600 txt-md font-bold shrink-0 mb-1",
-              children: "💡 잘 모르겠으면 아래 버튼을 눌러요"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-              onClick: useHelp,
-              disabled: helpUsedThisQ,
-              className: "btn shrink-0 py-2 px-4 bg-amber-100 text-amber-700 rounded-2xl font-bold txt-md border-2 border-amber-200 disabled:opacity-50",
-              children: helpUsedThisQ ? '✅ 도움받았어요' : '🆘 도움받기 (문장 읽어주기)'
-            }, void 0, false)]
-          }, void 0, true) : /*#__PURE__*/_jsxDEV("div", {
-            className: "flex flex-col h-full justify-center w-full max-w-2xl mx-auto",
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "flex-1 flex flex-col justify-center min-h-0",
-              children: [/*#__PURE__*/_jsxDEV("div", {
-                className: "emoji-xl mb-1 sm:mb-2",
-                children: fb.ok ? '🌟' : '🤔'
-              }, void 0, false), /*#__PURE__*/_jsxDEV("h2", {
-                className: "txt-3xl font-bold mb-2 sm:mb-3 " + (fb.ok ? 'text-emerald-500' : 'text-amber-500'),
-                children: fb.ok ? '🎉 정답이에요!' : '다시 해볼까요?'
-              }, void 0, false), fb.ok ? /*#__PURE__*/_jsxDEV(_Fragment, {
-                children: [/*#__PURE__*/_jsxDEV("div", {
-                  className: "bg-emerald-50 border-2 border-emerald-100 rounded-2xl p-2 sm:p-3 mb-2 txt-md font-bold text-slate-600 italic word-keep text-center",
-                  children: fb.msg
-                }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-                  className: "bg-green-100 rounded-2xl py-1.5 px-3 mb-2 mx-auto w-fit txt-md font-bold text-green-800",
-                  children: ["📝 ", fb.concept]
-                }, void 0, true)]
-              }, void 0, true) : /*#__PURE__*/_jsxDEV("div", {
-                className: "bg-amber-50 border-2 border-amber-200 rounded-2xl p-2 sm:p-3 mb-2 txt-md font-bold text-amber-700 word-keep text-center",
-                children: fb.hint
-              }, void 0, false)]
-            }, void 0, true), /*#__PURE__*/_jsxDEV("button", {
-              onClick: fb.ok ? nextQ : function () {
-                setFb(null);
-              },
-              className: "btn w-full py-3 shrink-0 rounded-2xl font-bold txt-2xl text-white shadow-lg " + (fb.ok ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-amber-400 hover:bg-amber-500'),
-              children: fb.ok ? isRecordTime ? '🎙️ 녹음하러 가기 ▶' : '다음 문제로 ▶' : '다시 선택하기'
-            }, void 0, false)]
-          }, void 0, true)
-        }, void 0, false)
-      }, void 0, false)]
-    }, void 0, true);
+      }, o);
+    })), /*#__PURE__*/React.createElement("p", {
+      className: "text-amber-600 txt-md font-bold shrink-0 mb-1"
+    }, "💡 잘 모르겠으면 아래 버튼을 눌러요"), /*#__PURE__*/React.createElement("button", {
+      onClick: useHelp,
+      disabled: helpUsedThisQ,
+      className: "btn shrink-0 py-2 px-4 bg-amber-100 text-amber-700 rounded-2xl font-bold txt-md border-2 border-amber-200 disabled:opacity-50"
+    }, helpUsedThisQ ? '✅ 도움받았어요' : '🆘 도움받기 (문장 읽어주기)')) : /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col h-full justify-center w-full max-w-2xl mx-auto"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col justify-center min-h-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "emoji-xl mb-1 sm:mb-2"
+    }, fb.ok ? '🌟' : '🤔'), /*#__PURE__*/React.createElement("h2", {
+      className: "txt-3xl font-bold mb-2 sm:mb-3 " + (fb.ok ? 'text-emerald-500' : 'text-amber-500')
+    }, fb.ok ? '🎉 정답이에요!' : '다시 해볼까요?'), fb.ok ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "bg-emerald-50 border-2 border-emerald-100 rounded-2xl p-2 sm:p-3 mb-2 txt-md font-bold text-slate-600 italic word-keep text-center"
+    }, fb.msg), /*#__PURE__*/React.createElement("div", {
+      className: "bg-green-100 rounded-2xl py-1.5 px-3 mb-2 mx-auto w-fit txt-md font-bold text-green-800"
+    }, "📝 ", fb.concept)) : /*#__PURE__*/React.createElement("div", {
+      className: "bg-amber-50 border-2 border-amber-200 rounded-2xl p-2 sm:p-3 mb-2 txt-md font-bold text-amber-700 word-keep text-center"
+    }, fb.hint)), /*#__PURE__*/React.createElement("button", {
+      onClick: fb.ok ? nextQ : function () {
+        setFb(null);
+      },
+      className: "btn w-full py-3 shrink-0 rounded-2xl font-bold txt-2xl text-white shadow-lg " + (fb.ok ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-amber-400 hover:bg-amber-500')
+    }, fb.ok ? isRecordTime ? '🎙️ 녹음하러 가기 ▶' : '다음 문제로 ▶' : '다시 선택하기')))));
   }
 
   /* 재도전 안내 */
   if (phase === '재도전안내') {
-    return /*#__PURE__*/_jsxDEV("div", {
-      className: "w-full h-full flex flex-col",
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "💡 한 번 더!",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col items-center justify-center text-center px-4 py-3 min-h-0 overflow-hidden",
-        children: [/*#__PURE__*/_jsxDEV("div", {
-          className: "emoji-xl mb-3 shrink-0",
-          children: "💡"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("h2", {
-          className: "txt-3xl font-bold text-slate-800 mb-3 word-keep shrink-0",
-          children: ["포기하지 않는 탐험가가", /*#__PURE__*/_jsxDEV("br", {}, void 0, false), "제일 멋져요!"]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-          className: "card card-amber p-4 max-w-md mx-auto mb-5 shrink-0",
-          children: /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-slate-600 word-keep text-center",
-            children: "아쉬운 문제를 한 번 더 풀어볼까요?"
-          }, void 0, false)
-        }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            setReviewMode(true);
-            setQIdx(0);
-            setFb(null);
-            setPhase('activity');
-          },
-          className: "btn py-3 sm:py-4 px-8 sm:px-10 shrink-0 bg-orange-500 text-white rounded-2xl font-bold txt-2xl shadow-lg hover:bg-orange-600",
-          children: "🔄 다시 도전!"
-        }, void 0, false)]
-      }, void 0, true)]
-    }, void 0, true);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "w-full h-full flex flex-col"
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "💡 한 번 더!",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col items-center justify-center text-center px-4 py-3 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "emoji-xl mb-3 shrink-0"
+    }, "💡"), /*#__PURE__*/React.createElement("h2", {
+      className: "txt-3xl font-bold text-slate-800 mb-3 word-keep shrink-0"
+    }, "포기하지 않는 탐험가가", /*#__PURE__*/React.createElement("br", null), "제일 멋져요!"), /*#__PURE__*/React.createElement("div", {
+      className: "card card-amber p-4 max-w-md mx-auto mb-5 shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-600 word-keep text-center"
+    }, "아쉬운 문제를 한 번 더 풀어볼까요?")), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        setReviewMode(true);
+        setQIdx(0);
+        setFb(null);
+        setPhase('activity');
+      },
+      className: "btn py-3 sm:py-4 px-8 sm:px-10 shrink-0 bg-orange-500 text-white rounded-2xl font-bold txt-2xl shadow-lg hover:bg-orange-600"
+    }, "🔄 다시 도전!")));
   }
 
   /* 녹음 */
@@ -2839,177 +2709,141 @@ function App() {
     const currentText = inputMode === 'voice' ? sttText : typedText;
     const rubricCheck = currentText && currentText.indexOf(recWord) >= 0;
     const showSelfEval = recStep === 'done' || inputMode === 'keyboard' && typedText.trim();
-    return /*#__PURE__*/_jsxDEV("div", {
+    return /*#__PURE__*/React.createElement("div", {
       className: "w-full h-full flex flex-col",
       style: {
         background: '#f0fdf4'
-      },
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: '🎙️ 녹음 ' + (currentRecIdx + 1) + '/' + recordCount,
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col px-2 sm:px-4 py-2 min-h-0 overflow-hidden",
-        children: /*#__PURE__*/_jsxDEV("div", {
-          className: "card card-green flex-1 flex flex-col p-3 sm:p-4 min-h-0 max-w-3xl w-full mx-auto",
-          children: [/*#__PURE__*/_jsxDEV("p", {
-            className: "txt-2xl font-bold text-green-600 text-center shrink-0",
-            children: "꾸며주는 말로 문장 만들기!"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-amber-600 text-center mb-2 shrink-0 word-keep",
-            children: "✨ 아래 단어를 골라 문장을 만들어 말해봐요!"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex flex-wrap gap-1.5 sm:gap-2 justify-center mb-2 shrink-0",
-            children: displayWords.map(function (w) {
-              return /*#__PURE__*/_jsxDEV("button", {
-                onClick: function () {
-                  sfx.click(soundOn);
-                  setRecWord(w);
-                },
-                className: "btn px-3 py-1.5 sm:py-2 rounded-2xl font-bold txt-md transition-all " + (recWord === w ? 'bg-green-500 text-white scale-105' : 'bg-white text-green-700'),
-                style: {
-                  border: '3px solid ' + (recWord === w ? '#22c55e' : '#bbf7d0')
-                },
-                children: w
-              }, w, false);
-            })
-          }, void 0, false), recWord && /*#__PURE__*/_jsxDEV("div", {
-            className: "bg-amber-50 border-2 border-amber-200 rounded-2xl p-2 sm:p-3 mb-2 shrink-0",
-            children: /*#__PURE__*/_jsxDEV("p", {
-              className: "txt-md font-bold text-amber-700 text-center word-keep",
-              children: ["📝 예시: \"", exWord.ex || josa.eulReul(recWord) + ' 넣어 문장을 만들어요', "\""]
-            }, void 0, true)
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex gap-2 mb-2 shrink-0",
-            children: [/*#__PURE__*/_jsxDEV("button", {
-              onClick: function () {
-                setInputMode('voice');
-              },
-              className: "btn flex-1 py-2 rounded-2xl font-bold txt-md " + (inputMode === 'voice' ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500'),
-              children: "🎙️ 녹음"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-              onClick: function () {
-                setInputMode('keyboard');
-              },
-              className: "btn flex-1 py-2 rounded-2xl font-bold txt-md " + (inputMode === 'keyboard' ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500'),
-              children: "⌨️ 키보드"
-            }, void 0, false)]
-          }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex-1 flex flex-col min-h-0 mb-2",
-            children: inputMode === 'voice' ? /*#__PURE__*/_jsxDEV(_Fragment, {
-              children: [/*#__PURE__*/_jsxDEV("div", {
-                className: "bg-blue-50 border-2 border-blue-200 rounded-2xl p-2 sm:p-3 mb-2 shrink-0",
-                children: [/*#__PURE__*/_jsxDEV("p", {
-                  className: "txt-md font-bold text-slate-500 mb-1",
-                  children: "📝 받아쓰기 (실시간)"
-                }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-                  className: "txt-md font-bold text-blue-700 word-keep",
-                  style: {
-                    minHeight: '1.5em'
-                  },
-                  children: [sttText, interimText && /*#__PURE__*/_jsxDEV("span", {
-                    className: "text-blue-400 italic",
-                    children: [" ", interimText]
-                  }, void 0, true), !sttText && !interimText && /*#__PURE__*/_jsxDEV("span", {
-                    className: "text-slate-300",
-                    children: "말한 내용이 여기에 보여요"
-                  }, void 0, false)]
-                }, void 0, true)]
-              }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-                className: "shrink-0",
-                children: [recStep === 'idle' && /*#__PURE__*/_jsxDEV("button", {
-                  onClick: startRec,
-                  className: "btn pulse-red w-full py-3 sm:py-4 bg-rose-500 text-white rounded-2xl font-bold txt-2xl shadow-lg",
-                  children: "🔴 녹음 시작!"
-                }, void 0, false), recStep === 'rec' && /*#__PURE__*/_jsxDEV("div", {
-                  className: "flex flex-col gap-2",
-                  children: [/*#__PURE__*/_jsxDEV("p", {
-                    className: "txt-xl font-bold text-rose-500 animate-pulse text-center",
-                    children: "🔴 녹음 중..."
-                  }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-                    onClick: stopRec,
-                    className: "btn w-full py-3 bg-slate-800 text-white rounded-2xl font-bold txt-xl shadow-lg",
-                    children: "⏹ 다 말했어요!"
-                  }, void 0, false)]
-                }, void 0, true), recStep === 'done' && /*#__PURE__*/_jsxDEV("div", {
-                  className: "flex flex-col gap-2",
-                  children: [/*#__PURE__*/_jsxDEV("p", {
-                    className: "txt-xl font-bold text-emerald-600 text-center",
-                    children: "✅ 녹음 완료!"
-                  }, void 0, false), audioUrl && /*#__PURE__*/_jsxDEV("audio", {
-                    controls: true,
-                    src: audioUrl,
-                    className: "w-full rounded-xl h-10"
-                  }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-                    onClick: playFinalSentence,
-                    className: "btn py-2 bg-blue-500 text-white rounded-xl font-bold txt-md",
-                    children: "🔊 완성 문장 듣기"
-                  }, void 0, false)]
-                }, void 0, true)]
-              }, void 0, true)]
-            }, void 0, true) : /*#__PURE__*/_jsxDEV("div", {
-              className: "shrink-0",
-              children: [/*#__PURE__*/_jsxDEV("textarea", {
-                value: typedText,
-                onChange: function (e) {
-                  setTypedText(e.target.value);
-                },
-                placeholder: josa.eulReul(recWord) + ' 넣어 문장을 적어보세요...',
-                className: "text-input w-full p-3 bg-blue-50 border-2 border-blue-200 rounded-2xl resize-none",
-                rows: 3
-              }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-                onClick: playFinalSentence,
-                disabled: !typedText.trim(),
-                className: "btn w-full mt-2 py-2 bg-blue-500 text-white rounded-xl font-bold txt-md disabled:bg-slate-300",
-                children: "🔊 완성 문장 듣기"
-              }, void 0, false)]
-            }, void 0, true)
-          }, void 0, false), showSelfEval && /*#__PURE__*/_jsxDEV("div", {
-            className: "bg-pink-50 border-2 border-pink-200 rounded-2xl p-2 sm:p-3 shrink-0",
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "mb-1.5 p-1.5 rounded-xl txt-md font-bold text-center " + (rubricCheck ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'),
-              children: rubricCheck ? '✅ "' + recWord + '" ' + (hasJongseong(recWord) ? '이' : '가') + ' 들어있어요!' : '💡 "' + recWord + '" ' + (hasJongseong(recWord) ? '을' : '를') + ' 꼭 넣어주세요'
-            }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-              className: "text-center txt-md font-bold text-pink-700 mb-1.5",
-              children: "📢 들어보고 별점을 매겨요!"
-            }, void 0, false), /*#__PURE__*/_jsxDEV(StarRating, {
-              value: recSelfStars,
-              onChange: function (s) {
-                setRecSelfStars(s);
-                sfx.click(soundOn);
-              },
-              size: "normal"
-            }, void 0, false), recSelfStars > 0 && recSelfStars <= 3 && /*#__PURE__*/_jsxDEV("p", {
-              className: "text-center txt-sm font-bold text-amber-600 mt-1",
-              children: "💡 다시 녹음을 추천해요!"
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "flex gap-2 mt-2",
-              children: [/*#__PURE__*/_jsxDEV("button", {
-                onClick: retryRec,
-                className: "btn flex-1 py-2 bg-slate-100 text-slate-600 rounded-2xl font-bold txt-md",
-                children: "🔄 다시하기"
-              }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-                onClick: function () {
-                  sfx.click(soundOn);
-                  awardSticker('star');
-                  setTimeout(submitRecSelfEval, 1200);
-                },
-                disabled: recSelfStars === 0 || inputMode === 'voice' && !sttText.trim() || inputMode === 'keyboard' && !typedText.trim(),
-                className: "btn flex-[2] py-2 bg-green-600 text-white rounded-2xl font-bold txt-md shadow-lg hover:bg-green-700 disabled:bg-slate-300",
-                children: currentRecIdx < recordCount - 1 ? '다음 문제로 ▶' : '제출하기 🏆'
-              }, void 0, false)]
-            }, void 0, true)]
-          }, void 0, true)]
-        }, void 0, true)
-      }, void 0, false), /*#__PURE__*/_jsxDEV(RewardSticker, {
-        show: showReward,
-        type: rewardType,
-        onEnd: function () {
-          setShowReward(false);
+      }
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: '🎙️ 녹음 ' + (currentRecIdx + 1) + '/' + recordCount,
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col px-2 sm:px-4 py-2 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "card card-green flex-1 flex flex-col p-3 sm:p-4 min-h-0 max-w-3xl w-full mx-auto"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-2xl font-bold text-green-600 text-center shrink-0"
+    }, "꾸며주는 말로 문장 만들기!"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-amber-600 text-center mb-2 shrink-0 word-keep"
+    }, "✨ 아래 단어를 골라 문장을 만들어 말해봐요!"), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1.5 sm:gap-2 justify-center mb-2 shrink-0"
+    }, displayWords.map(function (w) {
+      return /*#__PURE__*/React.createElement("button", {
+        key: w,
+        onClick: function () {
+          sfx.click(soundOn);
+          setRecWord(w);
+        },
+        className: "btn px-3 py-1.5 sm:py-2 rounded-2xl font-bold txt-md transition-all " + (recWord === w ? 'bg-green-500 text-white scale-105' : 'bg-white text-green-700'),
+        style: {
+          border: '3px solid ' + (recWord === w ? '#22c55e' : '#bbf7d0')
         }
-      }, void 0, false)]
-    }, void 0, true);
+      }, w);
+    })), recWord && /*#__PURE__*/React.createElement("div", {
+      className: "bg-amber-50 border-2 border-amber-200 rounded-2xl p-2 sm:p-3 mb-2 shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-amber-700 text-center word-keep"
+    }, "📝 예시: \"", exWord.ex || josa.eulReul(recWord) + ' 넣어 문장을 만들어요', "\"")), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-2 mb-2 shrink-0"
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        setInputMode('voice');
+      },
+      className: "btn flex-1 py-2 rounded-2xl font-bold txt-md " + (inputMode === 'voice' ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500')
+    }, "🎙️ 녹음"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        setInputMode('keyboard');
+      },
+      className: "btn flex-1 py-2 rounded-2xl font-bold txt-md " + (inputMode === 'keyboard' ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500')
+    }, "⌨️ 키보드")), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col min-h-0 mb-2"
+    }, inputMode === 'voice' ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "bg-blue-50 border-2 border-blue-200 rounded-2xl p-2 sm:p-3 mb-2 shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 mb-1"
+    }, "📝 받아쓰기 (실시간)"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-blue-700 word-keep",
+      style: {
+        minHeight: '1.5em'
+      }
+    }, sttText, interimText && /*#__PURE__*/React.createElement("span", {
+      className: "text-blue-400 italic"
+    }, " ", interimText), !sttText && !interimText && /*#__PURE__*/React.createElement("span", {
+      className: "text-slate-300"
+    }, "말한 내용이 여기에 보여요"))), /*#__PURE__*/React.createElement("div", {
+      className: "shrink-0"
+    }, recStep === 'idle' && /*#__PURE__*/React.createElement("button", {
+      onClick: startRec,
+      className: "btn pulse-red w-full py-3 sm:py-4 bg-rose-500 text-white rounded-2xl font-bold txt-2xl shadow-lg"
+    }, "🔴 녹음 시작!"), recStep === 'rec' && /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col gap-2"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-xl font-bold text-rose-500 animate-pulse text-center"
+    }, "🔴 녹음 중..."), /*#__PURE__*/React.createElement("button", {
+      onClick: stopRec,
+      className: "btn w-full py-3 bg-slate-800 text-white rounded-2xl font-bold txt-xl shadow-lg"
+    }, "⏹ 다 말했어요!")), recStep === 'done' && /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col gap-2"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-xl font-bold text-emerald-600 text-center"
+    }, "✅ 녹음 완료!"), audioUrl && /*#__PURE__*/React.createElement("audio", {
+      controls: true,
+      src: audioUrl,
+      className: "w-full rounded-xl h-10"
+    }), /*#__PURE__*/React.createElement("button", {
+      onClick: playFinalSentence,
+      className: "btn py-2 bg-blue-500 text-white rounded-xl font-bold txt-md"
+    }, "🔊 완성 문장 듣기")))) : /*#__PURE__*/React.createElement("div", {
+      className: "shrink-0"
+    }, /*#__PURE__*/React.createElement("textarea", {
+      value: typedText,
+      onChange: function (e) {
+        setTypedText(e.target.value);
+      },
+      placeholder: josa.eulReul(recWord) + ' 넣어 문장을 적어보세요...',
+      className: "text-input w-full p-3 bg-blue-50 border-2 border-blue-200 rounded-2xl resize-none",
+      rows: 3
+    }), /*#__PURE__*/React.createElement("button", {
+      onClick: playFinalSentence,
+      disabled: !typedText.trim(),
+      className: "btn w-full mt-2 py-2 bg-blue-500 text-white rounded-xl font-bold txt-md disabled:bg-slate-300"
+    }, "🔊 완성 문장 듣기"))), showSelfEval && /*#__PURE__*/React.createElement("div", {
+      className: "bg-pink-50 border-2 border-pink-200 rounded-2xl p-2 sm:p-3 shrink-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "mb-1.5 p-1.5 rounded-xl txt-md font-bold text-center " + (rubricCheck ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700')
+    }, rubricCheck ? '✅ "' + recWord + '" ' + (hasJongseong(recWord) ? '이' : '가') + ' 들어있어요!' : '💡 "' + recWord + '" ' + (hasJongseong(recWord) ? '을' : '를') + ' 꼭 넣어주세요'), /*#__PURE__*/React.createElement("p", {
+      className: "text-center txt-md font-bold text-pink-700 mb-1.5"
+    }, "📢 들어보고 별점을 매겨요!"), /*#__PURE__*/React.createElement(StarRating, {
+      value: recSelfStars,
+      onChange: function (s) {
+        setRecSelfStars(s);
+        sfx.click(soundOn);
+      },
+      size: "normal"
+    }), recSelfStars > 0 && recSelfStars <= 3 && /*#__PURE__*/React.createElement("p", {
+      className: "text-center txt-sm font-bold text-amber-600 mt-1"
+    }, "💡 다시 녹음을 추천해요!"), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-2 mt-2"
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: retryRec,
+      className: "btn flex-1 py-2 bg-slate-100 text-slate-600 rounded-2xl font-bold txt-md"
+    }, "🔄 다시하기"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        awardSticker('star');
+        setTimeout(submitRecSelfEval, 1200);
+      },
+      disabled: recSelfStars === 0 || inputMode === 'voice' && !sttText.trim() || inputMode === 'keyboard' && !typedText.trim(),
+      className: "btn flex-[2] py-2 bg-green-600 text-white rounded-2xl font-bold txt-md shadow-lg hover:bg-green-700 disabled:bg-slate-300"
+    }, currentRecIdx < recordCount - 1 ? '다음 문제로 ▶' : '제출하기 🏆'))))), /*#__PURE__*/React.createElement(RewardSticker, {
+      show: showReward,
+      type: rewardType,
+      onEnd: function () {
+        setShowReward(false);
+      }
+    }));
   }
 
   /* 배움 정리 / 성찰 (객관식 선택) */
@@ -3080,155 +2914,128 @@ function App() {
     const allAnswered = reflectionQuestions.every(function (q) {
       return reflection[q.key];
     });
-    return /*#__PURE__*/_jsxDEV("div", {
-      className: "w-full h-full flex flex-col bg-white",
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "🌱 배움 정리",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col px-2 sm:px-4 py-2 min-h-0 overflow-hidden",
-        children: /*#__PURE__*/_jsxDEV("div", {
-          className: "w-full max-w-3xl mx-auto flex-1 flex flex-col min-h-0",
-          children: [/*#__PURE__*/_jsxDEV("h2", {
-            className: "txt-2xl font-bold text-blue-500 text-center word-keep shrink-0 mb-1",
-            children: "🌈 오늘의 배움 정리하기 🌈"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex justify-center gap-3 mb-2 shrink-0",
-            children: [/*#__PURE__*/_jsxDEV("div", {
-              className: "bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-3 py-1",
-              children: /*#__PURE__*/_jsxDEV("span", {
-                className: "txt-md font-bold text-emerald-700",
-                children: ["✅ ", correctCount, "/", qs.length]
-              }, void 0, true)
-            }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-              className: "bg-green-50 border-2 border-green-200 rounded-2xl px-3 py-1",
-              children: /*#__PURE__*/_jsxDEV("span", {
-                className: "txt-md font-bold text-green-700",
-                children: ["📝 ", learned.length, "개"]
-              }, void 0, true)
-            }, void 0, false), totalHelp > 0 && /*#__PURE__*/_jsxDEV("div", {
-              className: "bg-amber-50 border-2 border-amber-200 rounded-2xl px-3 py-1",
-              children: /*#__PURE__*/_jsxDEV("span", {
-                className: "txt-md font-bold text-amber-700",
-                children: ["💡 ", totalHelp, "번"]
-              }, void 0, true)
-            }, void 0, false)]
-          }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex-1 flex flex-col gap-2 min-h-0 justify-around",
-            children: reflectionQuestions.map(function (q) {
-              return /*#__PURE__*/_jsxDEV("div", {
-                className: "shrink-0",
-                children: [/*#__PURE__*/_jsxDEV("div", {
-                  className: "bg-slate-100 rounded-2xl py-1.5 px-3 mb-2",
-                  children: /*#__PURE__*/_jsxDEV("p", {
-                    className: "txt-md font-bold text-slate-700 text-center",
-                    children: q.label
-                  }, void 0, false)
-                }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-                  className: "flex flex-wrap gap-1.5 sm:gap-2 justify-center",
-                  children: q.options.map(function (opt) {
-                    const selected = reflection[q.key] === opt.val;
-                    return /*#__PURE__*/_jsxDEV("button", {
-                      onClick: function () {
-                        sfx.click(soundOn);
-                        setReflection(function (r) {
-                          return Object.assign({}, r, {
-                            [q.key]: opt.val
-                          });
-                        });
-                      },
-                      className: "btn px-3 py-2 rounded-2xl font-bold txt-md transition-all word-keep " + (selected ? 'bg-emerald-500 text-white scale-105 shadow-lg' : 'bg-white text-slate-600'),
-                      style: {
-                        border: '3px solid ' + (selected ? '#10b981' : '#e2e8f0')
-                      },
-                      children: [/*#__PURE__*/_jsxDEV("span", {
-                        className: "mr-1",
-                        children: opt.emoji
-                      }, void 0, false), opt.label]
-                    }, opt.val, true);
-                  })
-                }, void 0, false)]
-              }, q.key, true);
-            })
-          }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-            onClick: function () {
-              sfx.click(soundOn);
-              setPhase('self_rating');
-            },
-            disabled: !allAnswered,
-            className: "btn w-full py-3 bg-green-500 text-white rounded-2xl font-bold txt-2xl shadow-lg hover:bg-green-600 mt-2 shrink-0 disabled:bg-slate-300",
-            children: allAnswered ? '📝 정리 완료! ➡️' : '👆 모든 질문에 답해주세요'
-          }, void 0, false)]
-        }, void 0, true)
-      }, void 0, false)]
-    }, void 0, true);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "w-full h-full flex flex-col bg-white"
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "🌱 배움 정리",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col px-2 sm:px-4 py-2 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "w-full max-w-3xl mx-auto flex-1 flex flex-col min-h-0"
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: "txt-2xl font-bold text-blue-500 text-center word-keep shrink-0 mb-1"
+    }, "🌈 오늘의 배움 정리하기 🌈"), /*#__PURE__*/React.createElement("div", {
+      className: "flex justify-center gap-3 mb-2 shrink-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-3 py-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "txt-md font-bold text-emerald-700"
+    }, "✅ ", correctCount, "/", qs.length)), /*#__PURE__*/React.createElement("div", {
+      className: "bg-green-50 border-2 border-green-200 rounded-2xl px-3 py-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "txt-md font-bold text-green-700"
+    }, "📝 ", learned.length, "개")), totalHelp > 0 && /*#__PURE__*/React.createElement("div", {
+      className: "bg-amber-50 border-2 border-amber-200 rounded-2xl px-3 py-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "txt-md font-bold text-amber-700"
+    }, "💡 ", totalHelp, "번"))), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col gap-2 min-h-0 justify-around"
+    }, reflectionQuestions.map(function (q) {
+      return /*#__PURE__*/React.createElement("div", {
+        key: q.key,
+        className: "shrink-0"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "bg-slate-100 rounded-2xl py-1.5 px-3 mb-2"
+      }, /*#__PURE__*/React.createElement("p", {
+        className: "txt-md font-bold text-slate-700 text-center"
+      }, q.label)), /*#__PURE__*/React.createElement("div", {
+        className: "flex flex-wrap gap-1.5 sm:gap-2 justify-center"
+      }, q.options.map(function (opt) {
+        const selected = reflection[q.key] === opt.val;
+        return /*#__PURE__*/React.createElement("button", {
+          key: opt.val,
+          onClick: function () {
+            sfx.click(soundOn);
+            setReflection(function (r) {
+              return Object.assign({}, r, {
+                [q.key]: opt.val
+              });
+            });
+          },
+          className: "btn px-3 py-2 rounded-2xl font-bold txt-md transition-all word-keep " + (selected ? 'bg-emerald-500 text-white scale-105 shadow-lg' : 'bg-white text-slate-600'),
+          style: {
+            border: '3px solid ' + (selected ? '#10b981' : '#e2e8f0')
+          }
+        }, /*#__PURE__*/React.createElement("span", {
+          className: "mr-1"
+        }, opt.emoji), opt.label);
+      })));
+    })), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        setPhase('self_rating');
+      },
+      disabled: !allAnswered,
+      className: "btn w-full py-3 bg-green-500 text-white rounded-2xl font-bold txt-2xl shadow-lg hover:bg-green-600 mt-2 shrink-0 disabled:bg-slate-300"
+    }, allAnswered ? '📝 정리 완료! ➡️' : '👆 모든 질문에 답해주세요'))));
   }
 
   /* 최종 별점 */
   if (phase === 'self_rating') {
-    return /*#__PURE__*/_jsxDEV("div", {
-      className: "w-full h-full flex flex-col bg-white",
-      children: [/*#__PURE__*/_jsxDEV(Header, {
-        label: "⭐ 나의 다짐 평가",
-        soundOn: soundOn,
-        toggleSound: toggleSound,
-        onHome: goHome
-      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex-1 flex flex-col items-center justify-center px-4 py-3 text-center min-h-0 overflow-hidden",
-        children: [/*#__PURE__*/_jsxDEV("h2", {
-          className: "txt-3xl font-bold text-slate-800 mb-2 word-keep shrink-0",
-          children: ["오늘 꾸며주는 말", /*#__PURE__*/_jsxDEV("br", {}, void 0, false), "공부, 어땠나요?"]
-        }, void 0, true), /*#__PURE__*/_jsxDEV("p", {
-          className: "txt-md font-bold text-slate-500 mb-4 sm:mb-6 shrink-0",
-          children: "별표로 알려줘요!"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-          className: "mb-4 sm:mb-6 shrink-0",
-          children: /*#__PURE__*/_jsxDEV(StarRating, {
-            value: finalStars,
-            onChange: function (s) {
-              setFinalStars(s);
-              sfx.click(soundOn);
-            },
-            size: "large"
-          }, void 0, false)
-        }, void 0, false), finalStars > 0 && finalStars <= 3 && /*#__PURE__*/_jsxDEV("div", {
-          className: "card card-amber p-3 mb-3 max-w-md shrink-0",
-          children: /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-amber-600 word-keep text-center",
-            children: "💡 별 3개 이하네요. 한 번 더 활동을 해볼까요?"
-          }, void 0, false)
-        }, void 0, false), finalStars > 0 && /*#__PURE__*/_jsxDEV("div", {
-          className: "flex gap-2 sm:gap-3 w-full max-w-md shrink-0",
-          children: [finalStars <= 3 && /*#__PURE__*/_jsxDEV("button", {
-            onClick: function () {
-              sfx.click(soundOn);
-              handleLevel(qs.length);
-            },
-            disabled: saved,
-            className: "btn flex-1 py-3 sm:py-4 bg-amber-500 text-white rounded-2xl font-bold txt-md shadow-lg hover:bg-amber-600 disabled:opacity-50",
-            children: "🔄 다시 활동"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-            onClick: function () {
-              if (saved) return;
-              sfx.click(soundOn);
-              awardSticker('flower');
-              saveResult();
-            },
-            disabled: saved,
-            className: "btn flex-[2] py-3 sm:py-4 bg-green-500 text-white rounded-2xl font-bold txt-md shadow-lg hover:bg-green-600 disabled:opacity-60",
-            children: saved ? '저장 중...' : '결과 제출 ➡️'
-          }, void 0, false)]
-        }, void 0, true)]
-      }, void 0, true), /*#__PURE__*/_jsxDEV(RewardSticker, {
-        show: showReward,
-        type: rewardType,
-        onEnd: function () {
-          setShowReward(false);
-        }
-      }, void 0, false)]
-    }, void 0, true);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "w-full h-full flex flex-col bg-white"
+    }, /*#__PURE__*/React.createElement(Header, {
+      label: "⭐ 나의 다짐 평가",
+      soundOn: soundOn,
+      toggleSound: toggleSound,
+      onHome: goHome
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1 flex flex-col items-center justify-center px-4 py-3 text-center min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: "txt-3xl font-bold text-slate-800 mb-2 word-keep shrink-0"
+    }, "오늘 꾸며주는 말", /*#__PURE__*/React.createElement("br", null), "공부, 어땠나요?"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 mb-4 sm:mb-6 shrink-0"
+    }, "별표로 알려줘요!"), /*#__PURE__*/React.createElement("div", {
+      className: "mb-4 sm:mb-6 shrink-0"
+    }, /*#__PURE__*/React.createElement(StarRating, {
+      value: finalStars,
+      onChange: function (s) {
+        setFinalStars(s);
+        sfx.click(soundOn);
+      },
+      size: "large"
+    })), finalStars > 0 && finalStars <= 3 && /*#__PURE__*/React.createElement("div", {
+      className: "card card-amber p-3 mb-3 max-w-md shrink-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-amber-600 word-keep text-center"
+    }, "💡 별 3개 이하네요. 한 번 더 활동을 해볼까요?")), finalStars > 0 && /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-2 sm:gap-3 w-full max-w-md shrink-0"
+    }, finalStars <= 3 && /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        handleLevel(qs.length);
+      },
+      disabled: saved,
+      className: "btn flex-1 py-3 sm:py-4 bg-amber-500 text-white rounded-2xl font-bold txt-md shadow-lg hover:bg-amber-600 disabled:opacity-50"
+    }, "🔄 다시 활동"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        if (saved) return;
+        sfx.click(soundOn);
+        awardSticker('flower');
+        saveResult();
+      },
+      disabled: saved,
+      className: "btn flex-[2] py-3 sm:py-4 bg-green-500 text-white rounded-2xl font-bold txt-md shadow-lg hover:bg-green-600 disabled:opacity-60"
+    }, saved ? '저장 중...' : '결과 제출 ➡️'))), /*#__PURE__*/React.createElement(RewardSticker, {
+      show: showReward,
+      type: rewardType,
+      onEnd: function () {
+        setShowReward(false);
+      }
+    }));
   }
 
   /* 수료증 */
@@ -3242,128 +3049,101 @@ function App() {
       return h.ok;
     }).length;
     const pct = qs.length > 0 ? Math.round(correctCount / qs.length * 100) : 100;
-    return /*#__PURE__*/_jsxDEV("div", {
+    return /*#__PURE__*/React.createElement("div", {
       className: "w-full h-full flex flex-col",
       style: {
         background: 'linear-gradient(145deg,#f0fdf4 0%,#ecfeff 100%)'
+      }
+    }, saving && /*#__PURE__*/React.createElement("div", {
+      className: "absolute inset-0 bg-white/90 flex flex-col items-center justify-center z-50"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "w-16 h-16 border-4 border-green-100 border-t-green-500 rounded-full animate-spin mb-4"
+    }), /*#__PURE__*/React.createElement("p", {
+      className: "txt-2xl font-bold text-slate-700"
+    }, "저장 중이에요...")), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center justify-between px-3 sm:px-4 py-2 shrink-0"
+    }, /*#__PURE__*/React.createElement("h1", {
+      className: "txt-2xl font-bold text-slate-900"
+    }, "🏆 수료증"), /*#__PURE__*/React.createElement("button", {
+      onClick: toggleSound,
+      className: "btn w-12 h-12 rounded-2xl border-2 shadow-sm txt-2xl " + (soundOn ? 'bg-green-100 text-green-600 border-green-200' : 'bg-white text-slate-300 border-slate-100')
+    }, soundOn ? '🔊' : '🔇')), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col md:flex-row gap-2 sm:gap-3 flex-1 px-2 sm:px-4 pb-2 min-h-0 overflow-hidden"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "card card-green flex-1 p-2 sm:p-3 flex flex-col items-center justify-center text-center min-h-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "emoji-lg shrink-0"
+    }, "📝"), /*#__PURE__*/React.createElement("h3", {
+      className: "txt-2xl font-bold text-slate-800 shrink-0"
+    }, student, " 탐험가!"), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-500 italic my-1 word-keep shrink-0"
+    }, "꾸며주는 말을 사용하여", /*#__PURE__*/React.createElement("br", null), "문장을 생생하게 만드는", /*#__PURE__*/React.createElement("br", null), "실력을 갖추었습니다."), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-1 justify-center my-1 shrink-0"
+    }, [1, 2, 3, 4, 5].map(function (s) {
+      return /*#__PURE__*/React.createElement("span", {
+        key: s,
+        className: s <= finalStars ? '' : 'opacity-20 grayscale',
+        style: {
+          fontSize: 'clamp(1.4rem,3.5vmin,2.2rem)'
+        }
+      }, "⭐");
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "bg-green-100 rounded-2xl py-1 px-3 inline-block mb-1 shrink-0"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "txt-md font-bold text-green-700"
+    }, correctCount, "/", qs.length, " (", pct, "%)")), /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-slate-400 shrink-0"
+    }, new Date().toLocaleDateString('ko-KR')), totalHelp > 0 && /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-amber-600 mt-0.5 shrink-0"
+    }, "💡 도움받기 ", totalHelp, "번")), learned.length > 0 && /*#__PURE__*/React.createElement("div", {
+      className: "card card-teal flex-1 p-2 sm:p-3 flex flex-col min-h-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-xl font-bold text-teal-600 mb-2 text-center shrink-0"
+    }, "✨ 오늘 배운 꾸며주는 말"), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-2 gap-1.5 sm:gap-2 flex-1 content-start overflow-y-auto scroll-y pr-1"
+    }, learned.map(function (w, i) {
+      const wd = WORD_DB.find(function (d) {
+        return d.id === w;
+      }) || {};
+      return /*#__PURE__*/React.createElement("div", {
+        key: i,
+        className: "bg-teal-50 border-2 border-teal-100 rounded-2xl px-2 py-1.5 flex items-center justify-center gap-1.5"
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 'clamp(1.3rem,3vmin,1.8rem)'
+        }
+      }, wd.emoji || '✨'), /*#__PURE__*/React.createElement("span", {
+        className: "txt-md font-bold text-slate-700"
+      }, w));
+    })), stickers.length > 0 && /*#__PURE__*/React.createElement("div", {
+      className: "shrink-0 mt-2"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "txt-md font-bold text-pink-600 mb-1 text-center"
+    }, "🏅 받은 스티커: ", stickers.length, "개"), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1 justify-center"
+    }, stickers.slice(0, 10).map(function (t, i) {
+      return /*#__PURE__*/React.createElement("span", {
+        key: i,
+        className: "emoji-md"
+      }, t === 'flower' ? '🌸' : t === 'heart' ? '💖' : '⭐');
+    }))))), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-2 px-2 sm:px-4 pb-3 shrink-0"
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        sfx.click(soundOn);
+        downloadCert(student, learned, finalStars, totalHelp);
       },
-      children: [saving && /*#__PURE__*/_jsxDEV("div", {
-        className: "absolute inset-0 bg-white/90 flex flex-col items-center justify-center z-50",
-        children: [/*#__PURE__*/_jsxDEV("div", {
-          className: "w-16 h-16 border-4 border-green-100 border-t-green-500 rounded-full animate-spin mb-4"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-          className: "txt-2xl font-bold text-slate-700",
-          children: "저장 중이에요..."
-        }, void 0, false)]
-      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex items-center justify-between px-3 sm:px-4 py-2 shrink-0",
-        children: [/*#__PURE__*/_jsxDEV("h1", {
-          className: "txt-2xl font-bold text-slate-900",
-          children: "🏆 수료증"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-          onClick: toggleSound,
-          className: "btn w-12 h-12 rounded-2xl border-2 shadow-sm txt-2xl " + (soundOn ? 'bg-green-100 text-green-600 border-green-200' : 'bg-white text-slate-300 border-slate-100'),
-          children: soundOn ? '🔊' : '🔇'
-        }, void 0, false)]
-      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex flex-col md:flex-row gap-2 sm:gap-3 flex-1 px-2 sm:px-4 pb-2 min-h-0 overflow-hidden",
-        children: [/*#__PURE__*/_jsxDEV("div", {
-          className: "card card-green flex-1 p-2 sm:p-3 flex flex-col items-center justify-center text-center min-h-0",
-          children: [/*#__PURE__*/_jsxDEV("div", {
-            className: "emoji-lg shrink-0",
-            children: "📝"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("h3", {
-            className: "txt-2xl font-bold text-slate-800 shrink-0",
-            children: [student, " 탐험가!"]
-          }, void 0, true), /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-slate-500 italic my-1 word-keep shrink-0",
-            children: ["꾸며주는 말을 사용하여", /*#__PURE__*/_jsxDEV("br", {}, void 0, false), "문장을 생생하게 만드는", /*#__PURE__*/_jsxDEV("br", {}, void 0, false), "실력을 갖추었습니다."]
-          }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-            className: "flex gap-1 justify-center my-1 shrink-0",
-            children: [1, 2, 3, 4, 5].map(function (s) {
-              return /*#__PURE__*/_jsxDEV("span", {
-                className: s <= finalStars ? '' : 'opacity-20 grayscale',
-                style: {
-                  fontSize: 'clamp(1.4rem,3.5vmin,2.2rem)'
-                },
-                children: "⭐"
-              }, s, false);
-            })
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "bg-green-100 rounded-2xl py-1 px-3 inline-block mb-1 shrink-0",
-            children: /*#__PURE__*/_jsxDEV("span", {
-              className: "txt-md font-bold text-green-700",
-              children: [correctCount, "/", qs.length, " (", pct, "%)"]
-            }, void 0, true)
-          }, void 0, false), /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-slate-400 shrink-0",
-            children: new Date().toLocaleDateString('ko-KR')
-          }, void 0, false), totalHelp > 0 && /*#__PURE__*/_jsxDEV("p", {
-            className: "txt-md font-bold text-amber-600 mt-0.5 shrink-0",
-            children: ["💡 도움받기 ", totalHelp, "번"]
-          }, void 0, true)]
-        }, void 0, true), learned.length > 0 && /*#__PURE__*/_jsxDEV("div", {
-          className: "card card-teal flex-1 p-2 sm:p-3 flex flex-col min-h-0",
-          children: [/*#__PURE__*/_jsxDEV("p", {
-            className: "txt-xl font-bold text-teal-600 mb-2 text-center shrink-0",
-            children: "✨ 오늘 배운 꾸며주는 말"
-          }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
-            className: "grid grid-cols-2 gap-1.5 sm:gap-2 flex-1 content-start overflow-y-auto scroll-y pr-1",
-            children: learned.map(function (w, i) {
-              const wd = WORD_DB.find(function (d) {
-                return d.id === w;
-              }) || {};
-              return /*#__PURE__*/_jsxDEV("div", {
-                className: "bg-teal-50 border-2 border-teal-100 rounded-2xl px-2 py-1.5 flex items-center justify-center gap-1.5",
-                children: [/*#__PURE__*/_jsxDEV("span", {
-                  style: {
-                    fontSize: 'clamp(1.3rem,3vmin,1.8rem)'
-                  },
-                  children: wd.emoji || '✨'
-                }, void 0, false), /*#__PURE__*/_jsxDEV("span", {
-                  className: "txt-md font-bold text-slate-700",
-                  children: w
-                }, void 0, false)]
-              }, i, true);
-            })
-          }, void 0, false), stickers.length > 0 && /*#__PURE__*/_jsxDEV("div", {
-            className: "shrink-0 mt-2",
-            children: [/*#__PURE__*/_jsxDEV("p", {
-              className: "txt-md font-bold text-pink-600 mb-1 text-center",
-              children: ["🏅 받은 스티커: ", stickers.length, "개"]
-            }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-              className: "flex flex-wrap gap-1 justify-center",
-              children: stickers.slice(0, 10).map(function (t, i) {
-                return /*#__PURE__*/_jsxDEV("span", {
-                  className: "emoji-md",
-                  children: t === 'flower' ? '🌸' : t === 'heart' ? '💖' : '⭐'
-                }, i, false);
-              })
-            }, void 0, false)]
-          }, void 0, true)]
-        }, void 0, true)]
-      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
-        className: "flex gap-2 px-2 sm:px-4 pb-3 shrink-0",
-        children: [/*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            sfx.click(soundOn);
-            downloadCert(student, learned, finalStars, totalHelp);
-          },
-          className: "btn flex-1 py-3 bg-green-600 text-white rounded-2xl font-bold txt-xl shadow-lg hover:bg-green-700",
-          children: "🖼️ 수료증 저장"
-        }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
-          onClick: function () {
-            window.location.reload();
-          },
-          className: "btn flex-1 py-3 bg-slate-800 text-white rounded-2xl font-bold txt-xl shadow-lg hover:bg-slate-700",
-          children: "🏠 처음으로"
-        }, void 0, false)]
-      }, void 0, true)]
-    }, void 0, true);
+      className: "btn flex-1 py-3 bg-green-600 text-white rounded-2xl font-bold txt-xl shadow-lg hover:bg-green-700"
+    }, "🖼️ 수료증 저장"), /*#__PURE__*/React.createElement("button", {
+      onClick: function () {
+        window.location.reload();
+      },
+      className: "btn flex-1 py-3 bg-slate-800 text-white rounded-2xl font-bold txt-xl shadow-lg hover:bg-slate-700"
+    }, "🏠 처음으로")));
   }
   return null;
 }
-ReactDOM.createRoot(document.getElementById('app')).render(/*#__PURE__*/_jsxDEV(App, {}, void 0, false));
+ReactDOM.createRoot(document.getElementById('app')).render(/*#__PURE__*/React.createElement(App, null));
 </script>
 </body>
 </html>
