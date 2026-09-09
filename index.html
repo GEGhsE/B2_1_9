@@ -1826,9 +1826,9 @@ function App() {
         word: item.word,
         emoji: item.emoji,
         cat: cat,
-        msg: wordWithJosa + ' ' + cat + '을 꾸며주는 말이 맞아요!'
+        msg: wordWithJosa + ' ' + josa.eulReul(cat) + ' 꾸며주는 말이 맞아요!'
       });
-      if (soundOn) speak('정답이에요! ' + wordWithJosa + ' ' + cat + '을 꾸며주는 말이에요.', true);
+      if (soundOn) speak('정답이에요! ' + wordWithJosa + ' ' + josa.eulReul(cat) + ' 꾸며주는 말이에요.', true);
       setTimeout(function () {
         setPracticeFb(null);
       }, 1800);
@@ -1843,9 +1843,9 @@ function App() {
         emoji: item.emoji,
         wrongCat: cat,
         correctCat: item.correctCat,
-        msg: wordWithJosa + ' ' + item.correctCat + '을 꾸며주는 말이에요!'
+        msg: wordWithJosa + ' ' + josa.eulReul(item.correctCat) + ' 꾸며주는 말이에요!'
       });
-      if (soundOn) speak('아쉬워요! ' + wordWithJosa + ' ' + item.correctCat + '을 꾸며주는 말이에요. 다시 해볼까요?', true);
+      if (soundOn) speak('아쉬워요! ' + wordWithJosa + ' ' + josa.eulReul(item.correctCat) + ' 꾸며주는 말이에요. 다시 해볼까요?', true);
       setTimeout(function () {
         setPracticeShake(null);
       }, 500);
